@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.SobrePage"
+             Title="Sobre o App"
+             BackgroundColor="#E3F2FD">
+
+    <VerticalStackLayout Padding="30" Spacing="15" HorizontalOptions="Center" VerticalOptions="Center">
+        <Label Text="App Hotel" FontFamily="Kalam" FontSize="32" FontAttributes="Bold" TextColor="#1565C0"/>
+        <Label Text="Desenvolvedor: Ademir Neves" FontSize="20" TextColor="Black"/>
+        <Label Text="Ano de Desenvolvimento: 2026" FontSize="20" TextColor="Gray"/>
+        <Label Text="Projeto acadêmico em .NET MAUI" FontAttributes="Italic" TextColor="#424242"/>
+        <Button Text="Fechar" BackgroundColor="#1976D2" TextColor="White" Clicked="OnFecharClicked"/>
+    </VerticalStackLayout>
+</ContentPage>

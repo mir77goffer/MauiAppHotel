@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiAppHotel.Models"
+             x:Class="MauiAppHotel.Views.ListaReservas"
+             Title="Lista de Reservas"
+             BackgroundColor="#F5F5F5">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Reservas do Hotel"
+               FontFamily="Kalam"
+               FontSize="32"
+               FontAttributes="Bold"
+               TextColor="#1565C0"
+               HorizontalOptions="Center"/>
+
+        <Label x:Name="lblTotalReservas"
+               Text="Total de Reservas: 0"
+               FontSize="18"
+               FontAttributes="Bold"
+               TextColor="#1976D2"
+               HorizontalOptions="Center"/>
+
+        <Label x:Name="lblValorTotal"
+               Text="Valor Total: R$ 0,00"
+               FontSize="16"
+               TextColor="#2E7D32"
+               HorizontalOptions="Center"/>
+
+        <CollectionView x:Name="cvReservas" HeightRequest="400">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Hospedagem">
+                    <Frame BackgroundColor="White" Margin="5" Padding="15" BorderColor="#BBDEFB">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding Quarto}" FontAttributes="Bold" FontSize="18" TextColor="#1565C0"/>
+                            <Label Text="{Binding QuantidadeAdultos, StringFormat='Adultos: {0}'}"/>
+                            <Label Text="{Binding QuantidadeCriancas, StringFormat='Crianças: {0}'}"/>
+                            <Label Text="{Binding DataCheckin, StringFormat='Check-in: {0:dd/MM/yyyy}'}"/>
+                            <Label Text="{Binding DataCheckout, StringFormat='Check-out: {0:dd/MM/yyyy}'}"/>
+                            <Label Text="{Binding ValorTotal, StringFormat='Total: R$ {0:F2}'}"
+                                   FontAttributes="Bold"
+                                   TextColor="#2E7D32"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Voltar" BackgroundColor="#E53935" TextColor="White" Clicked="OnVoltarClicked"/>
+    </VerticalStackLayout>
+</ContentPage>

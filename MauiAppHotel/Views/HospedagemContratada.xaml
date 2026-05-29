@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.HospedagemContratada"
+             Title="Resumo da Hospedagem"
+             BackgroundColor="#F1F8E9">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Resumo da Reserva"
+               FontFamily="Kalam"
+               FontSize="28"
+               FontAttributes="Bold"
+               TextColor="#2E7D32"
+               HorizontalOptions="Center"/>
+
+        <Label Text="{Binding Quarto, StringFormat='Quarto: {0}'}"/>
+        <Label Text="{Binding QuantidadeAdultos, StringFormat='Adultos: {0}'}"/>
+        <Label Text="{Binding QuantidadeCriancas, StringFormat='Crianças: {0}'}"/>
+        <Label Text="{Binding DataCheckin, StringFormat='Check-in: {0:dd/MM/yyyy}'}"/>
+        <Label Text="{Binding DataCheckout, StringFormat='Check-out: {0:dd/MM/yyyy}'}"/>
+
+        <Frame BackgroundColor="#C8E6C9" Padding="10">
+            <Label Text="{Binding ValorTotal, StringFormat='Total: R$ {0:F2}'}"
+                   FontFamily="Kalam"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#1B5E20"
+                   HorizontalOptions="Center"/>
+        </Frame>
+
+        <Button Text="Voltar" BackgroundColor="#E53935" TextColor="White" Clicked="OnVoltarClicked"/>
+    </VerticalStackLayout>
+</ContentPage>

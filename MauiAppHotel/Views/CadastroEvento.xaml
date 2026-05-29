@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.CadastroEvento"
+             Title="Cadastro de Evento"
+             BackgroundColor="#F3F4F6">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Cadastro de Evento"
+                   FontFamily="Kalam"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="#1565C0"
+                   HorizontalOptions="Center"/>
+
+            <Frame BackgroundColor="#E3F2FD" Padding="12" BorderColor="#BBDEFB">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Nome do evento" FontAttributes="Bold" TextColor="#1565C0"/>
+                    <Entry x:Name="txtNomeEvento" Placeholder="Digite o nome do evento" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#FFFDE7" Padding="12" BorderColor="#FFE082">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Período" FontAttributes="Bold" TextColor="#F57F17"/>
+
+                    <HorizontalStackLayout>
+                        <Label Text="Início:" VerticalOptions="Center"/>
+                        <DatePicker x:Name="dtpInicio"
+                                    Format="dd/MM/yyyy"
+                                    DateSelected="OnInicioChanged"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout>
+                        <Label Text="Término:" VerticalOptions="Center"/>
+                        <DatePicker x:Name="dtpTermino"
+                                    Format="dd/MM/yyyy"
+                                    DateSelected="OnCamposAlterados"/>
+                    </HorizontalStackLayout>
+
+                    <Label x:Name="lblDuracao"
+                           Text="Duração: 0 dias"
+                           TextColor="#E65100"
+                           FontAttributes="Bold"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#E8F5E9" Padding="12" BorderColor="#A5D6A7">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Participantes e custo" FontAttributes="Bold" TextColor="#2E7D32"/>
+
+                    <HorizontalStackLayout>
+                        <Label Text="Participantes:" VerticalOptions="Center"/>
+                        <Stepper x:Name="stpParticipantes"
+                                 Minimum="1"
+                                 Maximum="1000"
+                                 Increment="1"
+                                 ValueChanged="OnCamposAlterados"/>
+                        <Label x:Name="lblParticipantes"
+                               Text="1"
+                               FontAttributes="Bold"
+                               TextColor="#1B5E20"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout>
+                        <Label Text="Custo por participante:" VerticalOptions="Center"/>
+                        <Entry x:Name="txtCustoParticipante"
+                               Placeholder="0,00"
+                               Keyboard="Numeric"
+                               WidthRequest="140"
+                               TextChanged="OnCamposAlterados"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#E3F2FD" Padding="12" BorderColor="#BBDEFB">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Local do evento" FontAttributes="Bold" TextColor="#1565C0"/>
+                    <Entry x:Name="txtLocalEvento" Placeholder="Digite o local do evento" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BackgroundColor="#F1F8E9" Padding="12" BorderColor="#C5E1A5">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Resumo em tempo real"
+                           FontAttributes="Bold"
+                           TextColor="#33691E"
+                           HorizontalOptions="Center"/>
+                    <Label x:Name="lblPreview"
+                           Text="R$ 0,00"
+                           FontFamily="Kalam"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="#1B5E20"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label x:Name="lblStatus"
+                   Text=""
+                   TextColor="Red"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Button Text="Cadastrar Evento"
+                    BackgroundColor="#43A047"
+                    TextColor="White"
+                    Clicked="OnCadastrarClicked"/>
+
+            <Button Text="Ver Eventos"
+                    BackgroundColor="#1976D2"
+                    TextColor="White"
+                    Clicked="OnVerEventosClicked"/>
+
+            <Button Text="Limpar formulário"
+                    BackgroundColor="#546E7A"
+                    TextColor="White"
+                    Clicked="OnLimparClicked"/>
+
+            <Button Text="Voltar para Hospedagem"
+                    BackgroundColor="#E53935"
+                    TextColor="White"
+                    Clicked="OnVoltarHospedagemClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
